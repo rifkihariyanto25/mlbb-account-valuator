@@ -200,7 +200,7 @@
   ],
   "train_samples": 604,
   "test_samples": 151,
-  "test_mae": 149345.0719115961,
+  "test_mae": 149345.07191159614,
   "test_rmse": 258243.25620503936,
   "test_r2": 0.8529467751233095,
   "feature_importance": [

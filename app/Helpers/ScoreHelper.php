@@ -84,48 +84,52 @@ class ScoreHelper
         preg_match('/\d+/', $koleksi, $matches);
         $tier = isset($matches[0]) ? (int)$matches[0] : 1;
 
-        // Kolektor Amatir 1-5 = 1-5
-        if (str_contains($koleksi, 'amatir')) {
-            return min($tier, 5);
+        // Kolektor Amatir 5-1 = 1-5 
+        if (str_contains($koleksi, 'amatir') || str_contains($koleksi, 'pemula')) {
+            return 6 - min($tier, 5);
         }
 
-        // Kolektor Junior 1-5 = 6-10
+        // Kolektor Junior 5-1 = 6-10
         if (str_contains($koleksi, 'junior')) {
-            return 5 + min($tier, 5);
+            return 11 - min($tier, 5);
         }
 
-        // Kolektor Senior 1-5 = 11-15
+        // Kolektor Senior 5-1 = 11-15
         if (str_contains($koleksi, 'senior')) {
-            return 10 + min($tier, 5);
+            return 16 - min($tier, 5);
         }
 
-        // Kolektor Ahli 1-5 = 16-20
+        // Kolektor Ahli 5-1 = 16-20 
         if (str_contains($koleksi, 'ahli')) {
-            return 15 + min($tier, 5);
+            return 21 - min($tier, 5);
         }
 
-        // Kolektor Ternama 1-5 = 21-25
+        // Kolektor Ternama 5-1 = 21-25
         if (str_contains($koleksi, 'ternama')) {
-            return 20 + min($tier, 5);
+            return 26 - min($tier, 5);
         }
 
-        // Kolektor Terhormat 1-5 = 26-30
+        // Kolektor Terhormat 5-1 = 26-30
         if (str_contains($koleksi, 'terhormat')) {
-            return 25 + min($tier, 5);
+            return 31 - min($tier, 5);
         }
 
-        // Kolektor Juragan 1-5 = 31-35
+        // Kolektor Juragan 5-1 = 31-35
         if (str_contains($koleksi, 'juragan')) {
-            return 30 + min($tier, 5);
+            // Handle special case: "Kolektor Juragan" without number
+            if (!isset($matches[0])) {
+                return 35; // Juragan tanpa nomor = tertinggi dalam kategori
+            }
+            return 36 - min($tier, 5); // 5->31, 4->32, 3->33, 2->34, 1->35
         }
 
-        // Kolektor Sultan = 36
+        // Kolektor Sultan = 36 (tertinggi)
         if (str_contains($koleksi, 'sultan')) {
             return 36;
         }
 
         // Default (unknown collector)
-        return 10;
+        return 0;
     }
 
     /**

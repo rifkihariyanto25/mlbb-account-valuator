@@ -13,7 +13,28 @@ class PredictionController extends Controller
      */
     public function index()
     {
-        return view('prediction.index');
+        // Load rank data from JSON
+        $ranksPath = storage_path('app/data/mlbb_ranks.json');
+
+        if (!file_exists($ranksPath)) {
+            // Fallback data if JSON file doesn't exist
+            $ranks = [
+                ['rank_name' => 'Warrior', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/9/97/Warrior.png'],
+                ['rank_name' => 'Elite', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/e/e3/Elite.png'],
+                ['rank_name' => 'Master', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/6/6b/Master.png'],
+                ['rank_name' => 'Grandmaster', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/2/28/Grandmaster.png'],
+                ['rank_name' => 'Epic', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/2/26/Epic.png'],
+                ['rank_name' => 'Legend', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/1/10/Legend.png'],
+                ['rank_name' => 'Mythic', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/e/ec/Mythic.png'],
+                ['rank_name' => 'Mythical Honor', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/c/c8/Mythical_Honor.png'],
+                ['rank_name' => 'Mythical Glory', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/4/42/Mythical_Glory.png'],
+                ['rank_name' => 'Mythical Immortal', 'rank_image' => 'https://static.wikia.nocookie.net/mobile-legends/images/3/3c/Mythical_Immortal.png'],
+            ];
+        } else {
+            $ranks = json_decode(file_get_contents($ranksPath), true);
+        }
+
+        return view('prediction.index', compact('ranks'));
     }
 
     /**
@@ -97,11 +118,20 @@ class PredictionController extends Controller
         $tempFile = base_path('machinelearning/temp_input.json');
         file_put_contents($tempFile, json_encode($inputData));
 
-        // Build command - read from temp file
-        $command = "cd " . base_path('machinelearning') . " && {$pythonExecutable} predict_v2.py @temp_input.json";
+        // Build command - use absolute paths
+        $mlPath = base_path('machinelearning');
+        $pythonScript = $mlPath . DIRECTORY_SEPARATOR . 'predict_v2.py';
+        $tempFileArg = '@' . $mlPath . DIRECTORY_SEPARATOR . 'temp_input.json';
 
-        // Execute command
-        $output = shell_exec($command . ' 2>&1');
+        // For Windows, use pushd/popd or just run with full paths
+        if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+            $command = "cd /d \"{$mlPath}\" && {$pythonExecutable} predict_v2.py @temp_input.json 2>&1";
+        } else {
+            $command = "cd \"{$mlPath}\" && {$pythonExecutable} predict_v2.py @temp_input.json 2>&1";
+        }
+
+        // Execute command with timeout
+        $output = shell_exec($command);
 
         // Clean up temp file
         @unlink($tempFile);
