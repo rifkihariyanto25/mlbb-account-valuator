@@ -94,8 +94,8 @@ Make sure your machine has:
 1. Clone the repository and enter the project folder:
 
     ```bash
-    git clone https://github.com/rifkihariyanto25/jualbeliakun.git
-    cd jualbeliakun
+    git clone https://github.com/rifkihariyanto25/mlbb-account-valuator.git
+    cd mlbb-account-valuator
     ```
 
 2. Install the PHP dependencies:
