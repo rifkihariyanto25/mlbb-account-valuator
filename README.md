@@ -1,6 +1,6 @@
 # MLBB Account Valuator
 
-Sistem prediksi harga akun Mobile Legends menggunakan model Random Forest dengan akurasi **R² 0.92**, diintegrasikan ke aplikasi web Laravel untuk estimasi harga real-time berdasarkan rank, koleksi skin, dan statistik bermain.
+A Mobile Legends account price prediction system using a Random Forest model with a score of **R² 0.92**, integrated into a Laravel web application for real-time price estimates based on rank, skin collection, and play statistics.
 
 ![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
@@ -8,72 +8,68 @@ Sistem prediksi harga akun Mobile Legends menggunakan model Random Forest dengan
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)
 ![R2 Score](https://img.shields.io/badge/R%C2%B2%20Score-0.92-27ae60)
 
-**Live Demo:** Belum tersedia — jalankan secara lokal via panduan instalasi di bawah.
+**Live Demo:** Not available yet. Run it locally with the installation guide below.
 
 ---
 
 ## Screenshot
 
-> Tambahkan screenshot setelah project berjalan di lokal.
-
-| Halaman Katalog Akun                    | Halaman Prediksi Harga                    |
-| --------------------------------------- | ----------------------------------------- |
-| ![Katalog](docs/screenshot-katalog.png) | ![Prediksi](docs/screenshot-prediksi.png) |
+> Not added yet.
 
 ---
 
-## Fitur
+## Features
 
-- Katalog akun Mobile Legends yang tersedia dengan filter dan tampilan detail
-- Form tambah akun dengan input rank, highest rank, win rate, total pertandingan, hero, dan skin
-- Daftar hero Mobile Legends dengan pagination dan pencarian berdasarkan nama
-- Halaman detail hero beserta koleksi skin-nya
-- Prediksi harga akun berbasis machine learning (Random Forest, R² 0.92) secara real-time
-- REST API lengkap untuk operasi CRUD data akun
-- Perhitungan skor fitur otomatis via `ScoreHelper` sebelum data dikirim ke model Python
+- Catalog of available Mobile Legends accounts with filters and a detail view
+- Add-account form with rank, highest rank, win rate, total matches, hero, and skin inputs
+- Mobile Legends hero list with pagination and search by name
+- Hero detail page with the hero's skin collection
+- Real-time account price prediction based on machine learning (Random Forest, R² 0.92)
+- Complete REST API for CRUD operations on account data
+- Automatic feature score calculation through `ScoreHelper` before data is sent to the Python model
 
 ---
 
 ## Machine Learning
 
-Model dilatih menggunakan **1.500 data akun** hasil web scraping dari platform jual beli akun Mobile Legends.
+The model was trained on **1,500 account records** collected by web scraping a Mobile Legends account marketplace.
 
-| Detail               | Nilai                         |
+| Detail               | Value                         |
 | -------------------- | ----------------------------- |
-| Algoritma            | Random Forest Regressor       |
+| Algorithm            | Random Forest Regressor       |
 | R² Score (test set)  | **0.92**                      |
-| Jumlah data training | 1.500 baris                   |
+| Training data size   | 1,500 rows                    |
 | Framework            | scikit-learn + pandas + NumPy |
 
-**Fitur input prediksi:**
+**Prediction input features:**
 
-| Fitur         | Keterangan                                 |
+| Feature       | Description                                |
 | ------------- | ------------------------------------------ |
-| `rank`        | Rank saat ini (Warrior s/d Mythical Glory) |
-| `koleksi`     | Level koleksi skin (opsional)              |
-| `jumlah_skin` | Total skin yang dimiliki                   |
-| `winrate`     | Win rate dalam rentang 0–100               |
-| `total_match` | Total pertandingan yang dimainkan          |
+| `rank`        | Current rank (Warrior to Mythical Glory)   |
+| `koleksi`     | Skin collection level (optional)           |
+| `jumlah_skin` | Total number of skins owned                |
+| `winrate`     | Win rate in the range 0 to 100             |
+| `total_match` | Total matches played                       |
 
-Skor turunan dihitung otomatis oleh `app/Helpers/ScoreHelper.php` sebelum dikirim ke script Python.
+Derived scores are calculated automatically by `app/Helpers/ScoreHelper.php` before being sent to the Python script.
 
-**File model tersimpan di folder `machinelearning/`:**
+**Model files are stored in the `machinelearning/` folder:**
 
 ```
 machinelearning/
-  rf_model.pkl           Model Random Forest terlatih
-  encoders.pkl           Encoder untuk fitur kategorikal
-  model_metadata.json    Daftar fitur, rank, dan level koleksi
-  predict_v2.py          Script prediksi (input/output JSON)
-  train_model_v2.py      Script training ulang model
-  final_1500_cleaned.csv Dataset training
+  rf_model.pkl           Trained Random Forest model
+  encoders.pkl           Encoders for categorical features
+  model_metadata.json    List of features, ranks, and collection levels
+  predict_v2.py          Prediction script (JSON input/output)
+  train_model_v2.py      Model retraining script
+  final_1500_cleaned.csv Training dataset
 ```
 
-Laravel memanggil `predict_v2.py` melalui endpoint `POST /prediction/predict`.
+Laravel calls `predict_v2.py` through the `POST /prediction/predict` endpoint.
 
 ---
 
-## Teknologi
+## Technologies
 
 - **Backend:** PHP 8.2+, Laravel 12, Laravel Eloquent
 - **Frontend:** Blade, Tailwind CSS 4, Vite
@@ -82,33 +78,33 @@ Laravel memanggil `predict_v2.py` melalui endpoint `POST /prediction/predict`.
 
 ---
 
-## Persyaratan
+## Requirements
 
-Pastikan perangkat sudah memiliki:
+Make sure your machine has:
 
-- PHP 8.2+ dengan Composer
-- Node.js dan npm
-- Python 3 yang dapat dipanggil via perintah `python`
-- Database yang sudah dikonfigurasi di `.env`
+- PHP 8.2+ with Composer
+- Node.js and npm
+- Python 3, callable through the `python` command
+- A database configured in `.env`
 
 ---
 
-## Instalasi
+## Installation
 
-1. Clone repository dan masuk ke folder project:
+1. Clone the repository and enter the project folder:
 
     ```bash
-    git clone https://github.com/USERNAME/mlbb-account-valuator.git
-    cd mlbb-account-valuator
+    git clone https://github.com/rifkihariyanto25/jualbeliakun.git
+    cd jualbeliakun
     ```
 
-2. Install dependency PHP:
+2. Install the PHP dependencies:
 
     ```bash
     composer install
     ```
 
-3. Buat file environment dan generate application key:
+3. Create the environment file and generate the application key:
 
     ```bash
     # Windows
@@ -120,38 +116,38 @@ Pastikan perangkat sudah memiliki:
     php artisan key:generate
     ```
 
-4. Atur koneksi database di `.env`, lalu jalankan migration:
+4. Set the database connection in `.env`, then run the migrations:
 
     ```bash
     php artisan migrate
     ```
 
-5. Install dependency frontend dan build asset:
+5. Install the frontend dependencies and build the assets:
 
     ```bash
     npm install
     npm run build
     ```
 
-6. Jalankan aplikasi:
+6. Run the application:
 
     ```bash
     php artisan serve
     ```
 
-    Buka `http://127.0.0.1:8000` di browser.
+    Open `http://127.0.0.1:8000` in a browser.
 
 ---
 
-## Pengembangan
+## Development
 
-Jalankan server Laravel, queue listener, log viewer, dan Vite sekaligus:
+Run the Laravel server, queue listener, log viewer, and Vite together:
 
 ```bash
 composer run dev
 ```
 
-Atau jalankan Vite secara terpisah:
+Or run Vite separately:
 
 ```bash
 npm run dev
@@ -159,62 +155,62 @@ npm run dev
 
 ---
 
-## Route Web
+## Web Routes
 
-| Method | URL                         | Keterangan                          |
+| Method | URL                         | Description                               |
 | ------ | --------------------------- | ----------------------------------- |
-| GET    | `/`                         | Beranda katalog akun                |
-| GET    | `/accounts`                 | Daftar akun                         |
-| GET    | `/accounts/create`          | Form tambah akun                    |
-| POST   | `/accounts`                 | Menyimpan akun baru                 |
-| GET    | `/heroes`                   | Daftar hero                         |
-| GET    | `/heroes/search?search=...` | Mencari hero berdasarkan nama       |
-| GET    | `/heroes/{id}`              | Detail hero dan skin                |
-| GET    | `/prediction`               | Form prediksi harga                 |
-| POST   | `/prediction/predict`       | Menghasilkan prediksi harga         |
-| GET    | `/prediction/options`       | Opsi rank dan koleksi dari metadata |
+| GET    | `/`                         | Account catalog home page                 |
+| GET    | `/accounts`                 | Account list                              |
+| GET    | `/accounts/create`          | Add-account form                          |
+| POST   | `/accounts`                 | Save a new account                        |
+| GET    | `/heroes`                   | Hero list                                 |
+| GET    | `/heroes/search?search=...` | Search heroes by name                     |
+| GET    | `/heroes/{id}`              | Hero and skin details                     |
+| GET    | `/prediction`               | Price prediction form                     |
+| POST   | `/prediction/predict`       | Generate a price prediction               |
+| GET    | `/prediction/options`       | Rank and collection options from metadata |
 
 ## REST API
 
-Semua endpoint API menggunakan prefix `/api`.
+All API endpoints use the `/api` prefix.
 
-| Method | URL                  | Keterangan       |
+| Method | URL                  | Description          |
 | ------ | -------------------- | ---------------- |
-| GET    | `/api/test`          | Cek status API   |
-| GET    | `/api/accounts`      | Ambil semua akun |
-| POST   | `/api/accounts`      | Buat akun baru   |
-| GET    | `/api/accounts/{id}` | Ambil satu akun  |
-| PUT    | `/api/accounts/{id}` | Update akun      |
-| DELETE | `/api/accounts/{id}` | Hapus akun       |
+| GET    | `/api/test`          | Check the API status |
+| GET    | `/api/accounts`      | Get all accounts     |
+| POST   | `/api/accounts`      | Create an account    |
+| GET    | `/api/accounts/{id}` | Get one account      |
+| PUT    | `/api/accounts/{id}` | Update an account    |
+| DELETE | `/api/accounts/{id}` | Delete an account    |
 
 ---
 
-## Struktur Folder
+## Folder Structure
 
 ```
 app/
-  Helpers/                  ScoreHelper dan ImageHelper
-  Http/Controllers/         Controller akun, hero, dan prediksi
-  Models/                   Model Account, Hero, Skin, User
-database/migrations/        Struktur tabel database
-machinelearning/            Dataset, model .pkl, encoder, script Python
-resources/views/            Template Blade
-resources/css/              Stylesheet aplikasi
-resources/js/               Entry point Vite
-routes/web.php              Route halaman web
-routes/api.php              Route REST API
+  Helpers/                  ScoreHelper and ImageHelper
+  Http/Controllers/         Account, hero, and prediction controllers
+  Models/                   Account, Hero, Skin, and User models
+database/migrations/        Database table structure
+machinelearning/            Dataset, .pkl model, encoders, Python scripts
+resources/views/            Blade templates
+resources/css/              Application stylesheet
+resources/js/               Vite entry point
+routes/web.php              Web page routes
+routes/api.php              REST API routes
 ```
 
 ---
 
-## Catatan
+## Notes
 
-- Prediksi harga bersifat estimasi berdasarkan model dan dataset yang tersedia, bukan harga transaksi yang dijamin.
-- Data rank fallback tersedia di halaman prediksi apabila `storage/app/data/mlbb_ranks.json` belum ada.
-- Jangan commit file `.env` atau credential apapun ke repository.
+- Price predictions are estimates based on the available model and dataset, not guaranteed transaction prices.
+- Fallback rank data is available on the prediction page if `storage/app/data/mlbb_ranks.json` does not exist.
+- Do not commit the `.env` file or any credentials to the repository.
 
 ---
 
-## Lisensi
+## License
 
-MIT License — bebas digunakan dan dimodifikasi.
+MIT License. Free to use and modify.
